@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech - Sistema de Gestão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img src="LOGO1.PNG.jpeg" alt="PrimeTech" class="auth-logo">
+                <h2>PrimeTech</h2>
+                <p>Acesse sua conta para carregar seus dados em qualquer aparelho</p>
+            </div>
+
+            <form id="formLogin" class="auth-form">
+                <h3>Entrar</h3>
+                <input type="email" id="authEmail" placeholder="Seu e-mail" required>
+                <input type="password" id="authPassword" placeholder="Sua senha" required minlength="6">
+                <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
+                <button type="button" id="btnCadastrar" class="btn btn-secondary auth-submit">Criar conta</button>
+                <p class="auth-tip" id="authMessage">Se ainda não tiver cadastro, clique em Criar conta.</p>
+            </form>
+        </div>
+    </div>
+
+    <div id="appContainer" class="app-locked">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img id="logoImage" src="LOGO1.PNG.jpeg" alt="PrimeTech Logo" class="logo-image">
+            <h1>PrimeTech</h1>
+        </div>
+        
+        <nav class="menu">
+            <button class="menu-item active" data-section="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="menu-item" data-section="produtos">
+                <i data-lucide="package"></i>
+                <span>Produtos</span>
+            </button>
+            <button class="menu-item" data-section="movimentacoes">
+                <i data-lucide="arrow-left-right"></i>
+                <span>Movimentações</span>
+            </button>
+            <button class="menu-item" data-section="relatorios">
+                <i data-lucide="bar-chart-3"></i>
+                <span>Relatórios</span>
+            </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-panel">
+                <span id="authUserEmail">Não autenticado</span>
+                <button class="btn btn-danger btn-logout" id="btnLogout" type="button">
+                    <i data-lucide="log-out"></i>
+                    Sair
+                </button>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i data-lucide="moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h2>Dashboard</h2>
+                <p class="subtitle">Visão geral do desempenho da PrimeTech</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card metric-card">
+                    <div class="card-icon blue">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Receita Total</p>
+                        <h3 class="card-value" id="dashReceitaTotal">R$ 0,00</h3>
+                        <span class="card-trend positive">+0%</span>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-icon green">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Lucro Operacional</p>
+                        <h3 class="card-value" id="dashLucroTotal">R$ 0,00</h3>
+                        <span class="card-trend positive">+0%</span>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-icon purple">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Margem Média</p>
+                        <h3 class="card-value" id="dashMargemMedia">0%</h3>
+                        <span class="card-trend neutral">-</span>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-icon orange">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Produtos Vendidos</p>
+                        <h3 class="card-value" id="dashQtdVendida">0</h3>
+                        <span class="card-trend neutral">unidades</span>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-icon red">
+                        <i data-lucide="package"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Valor Estoque (Custo)</p>
+                        <h3 class="card-value" id="dashValorEstoqueCusto">R$ 0,00</h3>
+                        <span class="card-trend neutral">investimento</span>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-icon teal">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Valor Estoque (Venda)</p>
+                        <h3 class="card-value" id="dashValorEstoqueVenda">R$ 0,00</h3>
+                        <span class="card-trend neutral">potencial</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análise Financeira Mensal -->
+            <div class="section-divider">
+                <h3 class="section-title">
+                    <i data-lucide="trending-up"></i>
+                    Análise Financeira Mensal
+                </h3>
+                <p class="section-subtitle">Acompanhe margem de contribuição, reinvestimento e resultado em tempo real</p>
+            </div>
+
+            <div class="cards-grid financial-cards">
+                <div class="card financial-metric-card">
+                    <div class="financial-icon margem">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Margem de Contribuição Total</p>
+                        <h3 class="card-value" id="margemContribuicaoTotal">R$ 0,00</h3>
+                        <span class="card-sublabel">Valor após custos variáveis</span>
+                    </div>
+                </div>
+
+                <div class="card financial-metric-card">
+                    <div class="financial-icon reinvestimento">
+                        <i data-lucide="package-plus"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Reinvestimento em Estoque</p>
+                        <h3 class="card-value" id="valorReinvestimento">R$ 0,00</h3>
+                        <span class="card-sublabel">Capital para reposição</span>
+                        <span class="card-sublabel" id="reinvestimentoDisponivel">Disponível: R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div class="card financial-metric-card">
+                    <div class="financial-icon custos-fixos">
+                        <i data-lucide="receipt"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Custos Fixos do Mês</p>
+                        <h3 class="card-value" id="custosFixosMes">R$ 0,00</h3>
+                        <span class="card-sublabel">Despesas operacionais</span>
+                    </div>
+                </div>
+
+                <div class="card financial-metric-card resultado-card">
+                    <div class="financial-icon resultado">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Resultado do Período</p>
+                        <h3 class="card-value" id="resultadoPeriodo">R$ 0,00</h3>
+                        <span class="card-sublabel" id="statusResultado">Lucro</span>
+                    </div>
+                </div>
+
+                <div class="card financial-metric-card">
+                    <div class="financial-icon cobertura">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Cobertura de Prejuízo</p>
+                        <h3 class="card-value" id="coberturaPrejuizoTotal">R$ 0,00</h3>
+                        <span class="card-sublabel" id="coberturaDetalhe">Aportes + uso de reinvestimento</span>
+                    </div>
+                </div>
+
+                <div class="card financial-metric-card">
+                    <div class="financial-icon resultado-ajustado">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">Resultado Ajustado</p>
+                        <h3 class="card-value" id="resultadoAjustado">R$ 0,00</h3>
+                        <span class="card-sublabel" id="statusResultadoAjustado">Após cobertura</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Evolução Financeira -->
+            <div class="card chart-card-large">
+                <div class="chart-header">
+                    <div>
+                        <h3 class="card-title">Evolução Financeira Mensal</h3>
+                        <p class="chart-description">Acompanhe receitas, margem de contribuição e resultado ao longo do tempo</p>
+                    </div>
+                    <div class="chart-filters">
+                        <select id="filtroAnoFinanceiro" class="filter-select">
+                            <option value="">Todos os anos</option>
+                        </select>
+                        <select id="filtroMesFinanceiro" class="filter-select">
+                            <option value="">Todos os meses</option>
+                            <option value="01">Janeiro</option>
+                            <option value="02">Fevereiro</option>
+                            <option value="03">Março</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Maio</option>
+                            <option value="06">Junho</option>
+                            <option value="07">Julho</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                    </div>
+                </div>
+                <canvas id="evolucaoFinanceiraChart"></canvas>
+            </div>
+
+            <!-- Tabela de Evolução Financeira -->
+            <div class="card">
+                <h3 class="card-title">Detalhamento Mensal - Análise Financeira</h3>
+                <div class="table-container">
+                    <table id="tabelaEvolucaoFinanceira">
+                        <thead>
+                            <tr>
+                                <th>Período</th>
+                                <th>Receita Total</th>
+                                <th>Custos Variáveis</th>
+                                <th>Margem de Contribuição</th>
+                                <th>% Margem</th>
+                                <th>Custos Fixos</th>
+                                <th>Cobertura</th>
+                                <th>Resultado Base</th>
+                                <th>Resultado Ajustado</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaEvolucaoFinanceiraBody">
+                            <tr class="empty-row">
+                                <td colspan="10">Nenhuma movimentação registrada.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Cobertura de Prejuízo</h3>
+                <p class="subtitle" style="margin-bottom: 1rem;">Registre aportes próprios ou uso de reinvestimento para cobrir meses deficitários</p>
+                <form id="formCoberturaPrejuizo" class="form-grid">
+                    <div class="form-group">
+                        <label for="coberturaTipo">Tipo de Cobertura *</label>
+                        <select id="coberturaTipo" required title="Tipo de cobertura" aria-label="Tipo de cobertura">
+                            <option value="">Selecione...</option>
+                            <option value="aporte">Aporte do próprio bolso</option>
+                            <option value="reinvestimento">Uso do reinvestimento do estoque</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coberturaMes">Mês/Ano de Referência *</label>
+                        <input type="month" id="coberturaMes" required title="Mês de referência" aria-label="Mês de referência">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coberturaValor">Valor (R$) *</label>
+                        <input type="number" id="coberturaValor" step="0.01" min="0" required placeholder="0.00" title="Valor da cobertura" aria-label="Valor da cobertura">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coberturaObs">Observação</label>
+                        <input type="text" id="coberturaObs" placeholder="Ex: aporte próprio, ajuste de caixa" title="Observação" aria-label="Observação">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn btn-primary" title="Salvar cobertura" aria-label="Salvar cobertura">
+                            <i data-lucide="save"></i>
+                            Salvar Cobertura
+                        </button>
+                    </div>
+                </form>
+
+                <h4 style="font-size: 1rem; margin-bottom: 1rem;">Histórico de Coberturas</h4>
+                <div class="table-container">
+                    <table id="tabelaCoberturasPrejuizo">
+                        <thead>
+                            <tr>
+                                <th>Mês</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                                <th>Observação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaCoberturasPrejuizoBody">
+                            <tr class="empty-row">
+                                <td colspan="5">Nenhuma cobertura registrada ainda.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gráfico de Composição do Resultado -->
+            <div class="charts-row">
+                <div class="card chart-card">
+                    <h3 class="card-title">Composição da Margem de Contribuição</h3>
+                    <canvas id="composicaoMargemChart"></canvas>
+                </div>
+
+                <div class="card chart-card">
+                    <h3 class="card-title">Distribuição de Custos Fixos</h3>
+                    <canvas id="distribuicaoCustosChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="card chart-card">
+                    <h3 class="card-title">Lucro por Produto</h3>
+                    <canvas id="lucroPorProdutoChart"></canvas>
+                </div>
+
+                <div class="card chart-card">
+                    <h3 class="card-title">Composição dos Custos</h3>
+                    <canvas id="custosChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Status do Estoque</h3>
+                <div class="table-container">
+                    <table id="tabelaEstoqueDashboard">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Produto</th>
+                                <th>Estoque</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaEstoqueDashboardBody">
+                            <tr class="empty-row">
+                                <td colspan="4">Nenhum produto cadastrado ainda.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Produtos com Baixa Margem</h3>
+                <div id="produtosBaixaMargemList" class="alert-list">
+                    <p class="empty-state">Nenhum produto com margem crítica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos Section -->
+        <section id="produtos" class="content-section">
+            <div class="section-header">
+                <h2>Gestão de Produtos</h2>
+                <p class="subtitle">Cadastre e gerencie seus relógios</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Cadastrar Novo Produto</h3>
+                <form id="formProduto" class="form-grid">
+                    <div class="form-group">
+                        <label for="produtoCodigo">Código do Produto *</label>
+                        <input type="text" id="produtoCodigo" required placeholder="Ex: REL001" title="Código do produto" aria-label="Código do produto">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoNome">Nome do Modelo *</label>
+                        <input type="text" id="produtoNome" required placeholder="Ex: Omega Seamaster" title="Nome do produto" aria-label="Nome do produto">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoCategoria">Categoria *</label>
+                        <select id="produtoCategoria" required title="Selecione a categoria" aria-label="Selecione a categoria">
+                            <option value="">Selecione...</option>
+                            <option value="digital">Digital</option>
+                            <option value="analogico">Analógico</option>
+                            <option value="smartwatch">Smartwatch</option>
+                            <option value="esportivo">Esportivo</option>
+                            <option value="classico">Clássico</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoCustoAquisicao">Custo de Aquisição (R$) *</label>
+                        <input type="number" id="produtoCustoAquisicao" required step="0.01" min="0" placeholder="0.00" title="Custo de aquisição" aria-label="Custo de aquisição">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoCustoVariavel">Custos Variáveis Unitários (R$) *</label>
+                        <input type="number" id="produtoCustoVariavel" required step="0.01" min="0" placeholder="0.00" title="Custos variáveis" aria-label="Custos variáveis">
+                        <small>Embalagem, taxas, frete, comissões por unidade</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoPrecoVenda">Preço de Venda (R$) *</label>
+                        <input type="number" id="produtoPrecoVenda" required step="0.01" min="0" placeholder="0.00" title="Preço de venda" aria-label="Preço de venda">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produtoMargemCritica">Margem de Estoque Crítico *</label>
+                        <input type="number" id="produtoMargemCritica" required min="0" value="5" step="1" placeholder="5" title="Quantidade máxima para estoque crítico" aria-label="Margem de estoque crítico">
+                        <small>Quantidade abaixo da qual o estoque é considerado crítico</small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="produtoFoto">Foto do Produto</label>
+                        <input type="file" id="produtoFoto" accept="image/*" title="Selecionar foto do produto" aria-label="Selecionar foto do produto">
+                        <small>Formatos aceitos: JPG, PNG, GIF (máx. 2MB)</small>
+                        <div id="previewFoto" style="margin-top: 10px; display: none;">
+                            <img id="imgPreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid #e0e0e0;">
+                            <button type="button" class="btn btn-secondary" id="btnRemoverFoto" style="margin-top: 10px; display: none;" title="Remover foto" aria-label="Remover foto">
+                                <i data-lucide="x"></i>
+                                Remover Foto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <div class="calculo-resultado" id="calculoResultado">
+                            <div class="calculo-item">
+                                <span>Custo Variável Total:</span>
+                                <strong id="calcCustoTotal">R$ 0,00</strong>
+                            </div>
+                            <div class="calculo-item">
+                                <span>Margem de Contribuição Unitária:</span>
+                                <strong id="calcMargemContribuicao">R$ 0,00</strong>
+                            </div>
+                            <div class="calculo-item">
+                                <span>Índice de Margem de Contribuição:</span>
+                                <strong id="calcMargemPercentual">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn btn-primary" title="Cadastrar novo produto" aria-label="Cadastrar novo produto">
+                            <i data-lucide="save"></i>
+                            Cadastrar Produto
+                        </button>
+                        <button type="reset" class="btn btn-secondary" title="Limpar formulário" aria-label="Limpar formulário">
+                            <i data-lucide="x"></i>
+                            Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header-with-actions">
+                    <h3 class="card-title">Lista de Produtos</h3>
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchProdutos" placeholder="Buscar produtos..." title="Buscar produtos" aria-label="Buscar produtos">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="tabelaProdutos">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Custo Variável</th>
+                                <th>Preço Venda</th>
+                                <th>MC Unitária</th>
+                                <th>IMC %</th>
+                                <th>Estoque</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaProdutosBody">
+                            <tr class="empty-row">
+                                <td colspan="9">Nenhum produto cadastrado ainda.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movimentações Section -->
+        <section id="movimentacoes" class="content-section">
+            <div class="section-header">
+                <h2>Movimentações</h2>
+                <p class="subtitle">Registre entradas e saídas de produtos</p>
+            </div>
+
+            <!-- Custos Fixos Mensais -->
+            <div class="card">
+                <h3 class="card-title">Custos e Despesas Fixas Mensais</h3>
+                <p class="subtitle" style="margin-bottom: 1rem;">Registre os custos fixos totais do período (não são alocados por produto)</p>
+                
+                <form id="formCustosFixos" class="form-grid">
+                    <div class="form-group">
+                        <label for="custoFixoAluguel">Aluguel (R$)</label>
+                        <input type="number" id="custoFixoAluguel" step="0.01" min="0" placeholder="0.00" value="0" title="Valor do aluguel" aria-label="Valor do aluguel">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoEnergia">Energia / Água (R$)</label>
+                        <input type="number" id="custoFixoEnergia" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de energia e água" aria-label="Valor de energia e água">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoInternet">Internet / Telefone (R$)</label>
+                        <input type="number" id="custoFixoInternet" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de internet e telefone" aria-label="Valor de internet e telefone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoSalarios">Salários / Pró-labore (R$)</label>
+                        <input type="number" id="custoFixoSalarios" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de salários e pró-labore" aria-label="Valor de salários e pró-labore">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoMarketing">Marketing Fixo (R$)</label>
+                        <input type="number" id="custoFixoMarketing" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de marketing fixo" aria-label="Valor de marketing fixo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoSistemas">Sistemas / Software (R$)</label>
+                        <input type="number" id="custoFixoSistemas" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de sistemas e software" aria-label="Valor de sistemas e software">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoEmprestimos">Empréstimos / Financiamentos (R$)</label>
+                        <input type="number" id="custoFixoEmprestimos" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de empréstimos e financiamentos" aria-label="Valor de empréstimos e financiamentos">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoImpostos">Impostos Fixos (R$)</label>
+                        <input type="number" id="custoFixoImpostos" step="0.01" min="0" placeholder="0.00" value="0" title="Valor de impostos fixos" aria-label="Valor de impostos fixos">
+                        <small>IPTU, Taxas, Alvarás</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoOutros">Outros Custos Fixos (R$)</label>
+                        <input type="number" id="custoFixoOutros" step="0.01" min="0" placeholder="0.00" value="0" title="Outros custos fixos" aria-label="Outros custos fixos">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custoFixoMes">Mês/Ano de Referência *</label>
+                        <input type="month" id="custoFixoMes" required title="Mês de referência" aria-label="Mês de referência">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <div class="calculo-resultado">
+                            <div class="calculo-item">
+                                <span>Total de Custos Fixos Mensais:</span>
+                                <strong id="totalCustosFixos">R$ 0,00</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn btn-primary" title="Salvar custos fixos" aria-label="Salvar custos fixos">
+                            <i data-lucide="save"></i>
+                            Salvar Custos Fixos do Mês
+                        </button>
+                    </div>
+                </form>
+
+                <div style="margin-top: 1.5rem;">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem;">Histórico de Custos Fixos</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Período</th>
+                                    <th>Total</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaCustosFixosBody">
+                                <tr class="empty-row">
+                                    <td colspan="3">Nenhum registro de custos fixos ainda.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="entrada">
+                    <i data-lucide="arrow-down-circle"></i>
+                    Entrada (Compras)
+                </button>
+                <button class="tab-btn" data-tab="saida">
+                    <i data-lucide="arrow-up-circle"></i>
+                    Saída (Vendas)
+                </button>
+            </div>
+
+            <!-- Entrada Tab -->
+            <div id="entrada" class="tab-content active">
+                <div class="card">
+                    <h3 class="card-title">Registrar Entrada de Produtos</h3>
+                    <form id="formEntrada" class="form-grid">
+                        <div class="form-group">
+                            <label for="entradaProduto">Produto *</label>
+                            <select id="entradaProduto" required title="Selecione o produto" aria-label="Selecione o produto">
+                                <option value="">Selecione um produto...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width" id="infoProdutoEntrada" style="display: none;">
+                            <div class="alert alert-info">
+                                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #004085;">
+                                    <i data-lucide="info" style="width: 16px; height: 16px;"></i>
+                                    Informações do Produto Cadastrado (valores padrão)
+                                </h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; font-size: 0.85rem;">
+                                    <div><strong>Custo Aquisição Padrão:</strong> <span id="infoEntradaCustoAquisicao">-</span></div>
+                                    <div><strong>Custo Variável Padrão:</strong> <span id="infoEntradaCustoVariavel">-</span></div>
+                                    <div><strong>Custo Total Padrão:</strong> <span id="infoEntradaCustoTotal">-</span></div>
+                                    <div><strong>Preço de Venda:</strong> <span id="infoEntradaPrecoVenda">-</span></div>
+                                    <div><strong>Estoque Atual:</strong> <span id="infoEntradaEstoque">-</span> unidades</div>
+                                    <div><strong>Margem Padrão:</strong> <span id="infoEntradaMargem">-</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entradaQuantidade">Quantidade *</label>
+                            <input type="number" id="entradaQuantidade" required min="1" placeholder="0" title="Quantidade de produtos" aria-label="Quantidade de produtos">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entradaCustoAquisicao">Custo de Aquisição Unitário (R$) *</label>
+                            <input type="number" id="entradaCustoAquisicao" required step="0.01" min="0" placeholder="0.00" title="Custo unitário de aquisição" aria-label="Custo de aquisição">
+                            <small style="color: #6c757d; font-size: 0.85rem;">Custo unitário de compra do fornecedor</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entradaCustoVariavel">Custo Variável Unitário (R$) *</label>
+                            <input type="number" id="entradaCustoVariavel" required step="0.01" min="0" placeholder="0.00" title="Custo variável unitário" aria-label="Custo variável">
+                            <small style="color: #6c757d; font-size: 0.85rem;">Frete, impostos, comissões etc. por unidade</small>
+                        </div>
+
+                        <div class="form-group full-width" id="resumoCustosEntrada" style="display: none;">
+                            <div class="alert" style="background: #e7f3ff; border-left: 4px solid #007bff; padding: 1rem;">
+                                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #004085;">
+                                    <i data-lucide="calculator" style="width: 16px; height: 16px;"></i>
+                                    Resumo da Compra
+                                </h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; font-size: 0.85rem;">
+                                    <div><strong>Custo Unit. Total:</strong> <span id="calcCustoUnitarioTotal">R$ 0,00</span></div>
+                                    <div><strong>Custo Total Entrada:</strong> <span id="calcCustoTotalEntrada" style="font-size: 1.1rem; color: #007bff;">R$ 0,00</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entradaData">Data *</label>
+                            <input type="date" id="entradaData" required title="Data da entrada" aria-label="Data da entrada">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entradaFornecedor">Fornecedor *</label>
+                            <input type="text" id="entradaFornecedor" required placeholder="Nome do fornecedor" title="Nome do fornecedor" aria-label="Nome do fornecedor">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="entradaObservacao">Observação</label>
+                            <textarea id="entradaObservacao" rows="2" placeholder="Detalhes adicionais..." title="Observações adicionais" aria-label="Observações adicionais"></textarea>
+                        </div>
+
+                        <div class="form-actions full-width">
+                            <button type="submit" class="btn btn-success" title="Registrar entrada de produtos" aria-label="Registrar entrada de produtos">
+                                <i data-lucide="check-circle"></i>
+                                Registrar Entrada
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Saída Tab -->
+            <div id="saida" class="tab-content">
+                <div class="card">
+                    <h3 class="card-title">Registrar Saída de Produtos</h3>
+                    <form id="formSaida" class="form-grid">
+                        <div class="form-group">
+                            <label for="saidaProduto">Produto *</label>
+                            <select id="saidaProduto" required title="Selecione o produto" aria-label="Selecione o produto">
+                                <option value="">Selecione um produto...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="saidaQuantidade">Quantidade *</label>
+                            <input type="number" id="saidaQuantidade" required min="1" placeholder="0" title="Quantidade de produtos" aria-label="Quantidade de produtos">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="saidaData">Data *</label>
+                            <input type="date" id="saidaData" required title="Data da venda" aria-label="Data da venda">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="saidaCanal">Canal de Venda *</label>
+                            <select id="saidaCanal" required title="Selecione o canal de venda" aria-label="Selecione o canal de venda">
+                                <option value="">Selecione...</option>
+                                <option value="loja-online">Loja Online</option>
+                                <option value="marketplace">Marketplace</option>
+                                <option value="loja-fisica">Loja Física</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="instagram">Instagram</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="saidaPrecoVenda">Preço de Venda (R$) *</label>
+                            <input type="number" id="saidaPrecoVenda" required step="0.01" min="0" placeholder="0.00" title="Preço de venda unitário" aria-label="Preço de venda unitário">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="saidaObservacao">Observação</label>
+                            <textarea id="saidaObservacao" rows="2" placeholder="Detalhes adicionais..." title="Observações adicionais" aria-label="Observações adicionais"></textarea>
+                        </div>
+
+                        <div class="form-actions full-width">
+                            <button type="submit" class="btn btn-success" title="Registrar saída de produtos" aria-label="Registrar saída de produtos">
+                                <i data-lucide="check-circle"></i>
+                                Registrar Saída
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Histórico de Movimentações -->
+            <div class="card">
+                <div class="card-header-with-actions">
+                    <h3 class="card-title">Histórico de Movimentações</h3>
+                    <div class="filter-group">
+                        <select id="filtroTipoMovimentacao" title="Filtrar por tipo de movimentação" aria-label="Filtrar por tipo de movimentação">
+                            <option value="todas">Todas</option>
+                            <option value="entrada">Entradas</option>
+                            <option value="saida">Saídas</option>
+                        </select>
+                        <button class="btn btn-secondary" id="btnExportarCSV" title="Exportar dados em CSV" aria-label="Exportar dados em CSV">
+                            <i data-lucide="download"></i>
+                            Exportar CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="tabelaMovimentacoes">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Produto</th>
+                                <th>Quantidade</th>
+                                <th>Valor Total</th>
+                                <th>Detalhes</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaMovimentacoesBody">
+                            <tr class="empty-row">
+                                <td colspan="7">Nenhuma movimentação registrada ainda.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relatórios Section -->
+        <section id="relatorios" class="content-section">
+            <div class="section-header">
+                <h2>Relatórios e Análises</h2>
+                <p class="subtitle">Análise detalhada do desempenho financeiro</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header-with-actions">
+                    <h3 class="card-title">Filtro de Período</h3>
+                    <div class="filter-group">
+                        <input type="date" id="filtroDataInicial" title="Data inicial" aria-label="Data inicial do período">
+                        <span>até</span>
+                        <input type="date" id="filtroDataFinal" title="Data final" aria-label="Data final do período">
+                        <button class="btn btn-primary" id="btnFiltrarPeriodo" title="Filtrar por período" aria-label="Filtrar por período">
+                            <i data-lucide="filter"></i>
+                            Filtrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Receita Total</p>
+                        <h3 class="card-value" id="relReceitaTotal">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Custo Total</p>
+                        <h3 class="card-value" id="relCustoTotal">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Margem de Contribuição Total</p>
+                        <h3 class="card-value" id="relMargemContribuicaoTotal">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Lucro Operacional Total</p>
+                        <h3 class="card-value" id="relLucroTotal">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Margem Média (%)</p>
+                        <h3 class="card-value" id="relMargemMedia">0%</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Ticket Médio</p>
+                        <h3 class="card-value" id="relTicketMedio">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Quantidade Total Vendida</p>
+                        <h3 class="card-value" id="relQtdTotal">0</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="card-content">
+                        <p class="card-label">Total de Produtos</p>
+                        <h3 class="card-value" id="relTotalProdutos">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">DRE por Custeio Variável</h3>
+                <div class="dre-container">
+                    <div class="dre-section">
+                        <div class="dre-header">RECEITA OPERACIONAL BRUTA</div>
+                        <div class="dre-item">
+                            <span>Vendas Brutas</span>
+                            <strong id="dreReceitaBruta">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="dre-section">
+                        <div class="dre-header">(-) CUSTOS VARIÁVEIS</div>
+                        <div class="dre-item">
+                            <span>Custos Variáveis Totais</span>
+                            <strong id="dreCustosVariaveis">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="dre-section highlight">
+                        <div class="dre-item total">
+                            <span>(=) MARGEM DE CONTRIBUIÇÃO TOTAL</span>
+                            <strong id="dreMargemContribuicao">R$ 0,00</strong>
+                        </div>
+                        <div class="dre-item">
+                            <span>Índice de Margem de Contribuição</span>
+                            <strong id="dreIMC">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="dre-section">
+                        <div class="dre-header">(-) CUSTOS E DESPESAS FIXAS</div>
+                        <div class="dre-item">
+                            <span>Custos Fixos do Período</span>
+                            <strong id="dreCustosFixos">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="dre-section highlight success">
+                        <div class="dre-item total">
+                            <span>(=) RESULTADO OPERACIONAL (LUCRO/PREJUÍZO)</span>
+                            <strong id="dreResultado">R$ 0,00</strong>
+                        </div>
+                        <div class="dre-item">
+                            <span>Margem Operacional</span>
+                            <strong id="dreMargemOperacional">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="dre-section info">
+                        <div class="dre-item">
+                            <span>Ponto de Equilíbrio (R$)</span>
+                            <strong id="drePontoEquilibrio">R$ 0,00</strong>
+                        </div>
+                        <div class="dre-item">
+                            <span>Ponto de Equilíbrio (unidades)</span>
+                            <strong id="drePontoEquilibrioUnidades">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Evolução Mensal</h3>
+                <canvas id="evolucaoMensalChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Indicadores por Produto</h3>
+                <div class="table-container">
+                    <table id="tabelaIndicadores">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>MC Unitária (R$)</th>
+                                <th>IMC (%)</th>
+                                <th>MC Total</th>
+                                <th>Qtd Vendida</th>
+                                <th>Giro de Estoque</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaIndicadoresBody">
+                            <tr class="empty-row">
+                                <td colspan="6">Nenhum dado disponível.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Simulador de Preço</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="simProduto">Produto</label>
+                        <select id="simProduto" title="Selecione o produto para simular" aria-label="Selecione o produto para simular">
+                            <option value="">Selecione um produto...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="simNovoPreco">Novo Preço de Venda (R$)</label>
+                        <input type="number" id="simNovoPreco" step="0.01" min="0" placeholder="0.00" title="Digite o novo preço de venda" aria-label="Digite o novo preço de venda">
+                    </div>
+                    <div class="form-group full-width">
+                        <div class="calculo-resultado" id="simulacaoResultado">
+                            <div class="calculo-item">
+                                <span>Margem Atual:</span>
+                                <strong id="simMargemAtual">-</strong>
+                            </div>
+                            <div class="calculo-item">
+                                <span>Nova Margem:</span>
+                                <strong id="simNovaMargem">-</strong>
+                            </div>
+                            <div class="calculo-item">
+                                <span>Diferença:</span>
+                                <strong id="simDiferenca">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header-with-actions">
+                    <h3 class="card-title">Exportar Relatório</h3>
+                    <button class="btn btn-primary" id="btnGerarPDF" title="Gerar relatório em PDF" aria-label="Gerar relatório em PDF">
+                        <i data-lucide="file-text"></i>
+                        Gerar Relatório PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <span class="toast-message">Mensagem</span>
+        </div>
+    </div>
+
+    <!-- Modal de Edição de Movimentação -->
+    <div id="modalEditarMovimentacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Movimentação</h3>
+                <button class="modal-close" onclick="fecharModalEditarMovimentacao()" title="Fechar" aria-label="Fechar modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="formEditarMovimentacao">
+                <input type="hidden" id="editMovimentacaoId">
+                <input type="hidden" id="editMovimentacaoTipo">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editProduto">Produto *</label>
+                        <select id="editProduto" required disabled title="Produto (não editável)" aria-label="Produto selecionado (não editável)">
+                            <option value="">Selecione um produto...</option>
+                        </select>
+                        <small>Produto não pode ser alterado</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editQuantidade">Quantidade *</label>
+                        <input type="number" id="editQuantidade" required min="1" placeholder="0" title="Quantidade de produtos" aria-label="Quantidade de produtos">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editValorTotal">Valor Total (R$) *</label>
+                        <input type="number" id="editValorTotal" required step="0.01" min="0" placeholder="0.00" title="Valor total" aria-label="Valor total">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editData">Data *</label>
+                        <input type="date" id="editData" required title="Data da movimentação" aria-label="Data da movimentação">
+                    </div>
+
+                    <div class="form-group" id="editFornecedorGroup" style="display: none;">
+                        <label for="editFornecedor">Fornecedor</label>
+                        <input type="text" id="editFornecedor" placeholder="Nome do fornecedor" title="Nome do fornecedor" aria-label="Nome do fornecedor">
+                    </div>
+
+                    <div class="form-group" id="editCanalGroup" style="display: none;">
+                        <label for="editCanal">Canal de Venda</label>
+                        <select id="editCanal" title="Selecione o canal de venda" aria-label="Selecione o canal de venda">
+                            <option value="">Selecione...</option>
+                            <option value="loja-online">Loja Online</option>
+                            <option value="marketplace">Marketplace</option>
+                            <option value="loja-fisica">Loja Física</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="instagram">Instagram</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="editObservacao">Observação</label>
+                        <textarea id="editObservacao" rows="2" placeholder="Detalhes adicionais..." title="Observações adicionais" aria-label="Observações adicionais"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModalEditarMovimentacao()" title="Cancelar edição" aria-label="Cancelar edição">
+                        <i data-lucide="x"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" title="Salvar alterações" aria-label="Salvar alterações">
+                        <i data-lucide="save"></i>
+                        Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

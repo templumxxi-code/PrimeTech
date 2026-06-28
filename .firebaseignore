@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+.DS_Store
+*.log
+
+# Arquivos executáveis (não permitidos no plano Spark)
+*.bat
+*.exe
+*.sh
+
+# Documentação
+*.md
